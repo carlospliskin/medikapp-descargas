@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Soporte · Ordo</title>
+  <meta name="description" content="Centro de soporte de Ordo: preguntas frecuentes, descargas y contacto por WhatsApp y correo.">
+  <link rel="icon" href="favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/ordo.css?v=4">
+</head>
+<body data-raiz="" data-pagina="soporte">
+<main>
+  <section class="portada chica">
+    <span class="punto" aria-hidden="true"></span>
+    <div class="contenedor">
+      <p class="etiqueta">Soporte</p>
+      <h1>¿En qué te ayudamos?</h1>
+      <p>Encuentra respuestas rápidas o habla directamente con nuestro equipo.</p>
+    </div>
+  </section>
+
+  <section id="contacto">
+    <div class="contenedor">
+      <p class="etiqueta">Contacto</p>
+      <h2>Habla con una persona</h2>
+      <p class="intro">Horario de atención: <span data-dato="horario"></span>.</p>
+      <div class="rejilla">
+        <div class="tarjeta"><h3>WhatsApp</h3><p>La forma más rápida. Mándanos captura de pantalla si algo falla.</p><p style="margin-top:18px"><a class="boton" data-contacto="whatsapp" href="#">Escribir por WhatsApp</a></p></div>
+        <div class="tarjeta"><h3>Soporte técnico</h3><p>Problemas con la caja, la impresora, la sincronización o tu cuenta.</p><p style="margin-top:18px"><a data-contacto="soporte" href="#"></a></p></div>
+        <div class="tarjeta"><h3>Ventas y demostraciones</h3><p>Precios, planes, nuevas sucursales o una demostración.</p><p style="margin-top:18px"><a data-contacto="contacto" href="#"></a></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="blanco">
+    <div class="contenedor">
+      <p class="etiqueta">Preguntas frecuentes</p>
+      <h2>Respuestas rápidas</h2>
+      <div style="margin-top:32px">
+        <details><summary>¿Qué pasa si se va el internet?</summary><p>La caja sigue vendiendo normalmente. Las ventas se guardan en el equipo y se envían solas a la nube cuando vuelve la conexión. No pierdes nada.</p></details>
+        <details><summary>¿En qué equipos funciona?</summary><p>En tabletas Android y en computadoras con Windows 10 u 11. El dueño usa la app en su celular Android. También es compatible con impresoras de tickets térmicas y cajón de dinero.</p></details>
+        <details><summary>¿Cómo instalo la caja en mi computadora?</summary><p>Descárgala desde nuestra <a data-contacto="descargas" href="#">página de descargas</a> y sigue el asistente; no necesitas permisos de administrador. Al abrirla por primera vez, empareja la caja con el código que aparece en la app del dueño.</p></details>
+        <details><summary>Un empleado olvidó su PIN, ¿qué hago?</summary><p>El dueño o el encargado puede asignarle un PIN nuevo desde la sección de usuarios. Por seguridad, después de varios intentos fallidos la caja se bloquea unos minutos.</p></details>
+        <details><summary>¿Mi información está segura?</summary><p>Sí. La información viaja cifrada, cada negocio solo puede ver la suya, la base de datos de la caja de PC y sus respaldos se guardan cifrados, y cada empleado entra con su propio PIN. Consulta nuestro <a href="legal/privacidad.html">aviso de privacidad</a>.</p></details>
+        <details><summary>¿Cómo cambio de computadora o tableta?</summary><p>Escríbenos antes de cambiarlo y te acompañamos paso a paso: instalas Ordo en el equipo nuevo, lo emparejas desde la app del dueño y quitas el anterior, sin perder tu información.</p></details>
+        <details><summary>¿Cómo cancelo o elimino mi cuenta?</summary><p>Escríbenos o sigue los pasos en <a href="legal/eliminar-cuenta.html">eliminar mi cuenta</a>. Te entregamos una copia de tu información si la necesitas.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="contenedor dos">
+      <div>
+        <p class="etiqueta">Descargas</p>
+        <h2>Instaladores oficiales</h2>
+        <p class="intro">Descarga siempre desde nuestra página oficial. Las actualizaciones de la caja se verifican antes de instalarse.</p>
+        <p style="margin-top:24px"><a class="boton" data-contacto="descargas" href="#">Ir a descargas</a></p>
+      </div>
+      <ul class="lista">
+        <li><b>Caja para Windows</b>: instalador para tu PC</li>
+        <li><b>Caja para tableta</b>: app Android</li>
+        <li><b>App del dueño</b>: tu negocio en el celular</li>
+      </ul>
+    </div>
+  </section>
+</main>
+<script src="js/comun.js?v=4"></script>
+</body>
+</html>
