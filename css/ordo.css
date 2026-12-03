@@ -269,3 +269,26 @@ details p { color: var(--suave); margin: 12px 0 0; }
   .tarjeta, .plan, .paso { padding: 24px 20px; }
   .llamado { padding: 32px 20px; border-radius: 22px; }
 }
+
+/* ——— Rediseño directo (3-dic-2026) ——— */
+.precio-heroe { margin: 18px 0 0; font-size: 18px; color: var(--suave); }
+.precio-heroe b { font-size: 26px; color: var(--profundo); letter-spacing: -.02em; }
+.franja { padding: 22px 0; background: var(--profundo); }
+.sellos { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 34px; list-style: none; margin: 0; padding: 0; color: rgba(255, 255, 255, .7); font-size: 15px; }
+.sellos b { color: var(--champan); margin-right: 4px; }
+.incluido { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 40px; }
+.incluido div { display: grid; gap: 4px; padding: 22px; border-radius: var(--radio); background: var(--marfil); }
+.incluido span { font-size: 24px; width: 46px; height: 46px; display: grid; place-items: center; border-radius: 14px; background: var(--blanco); margin-bottom: 8px; }
+.incluido b { color: var(--profundo); font-size: 16.5px; line-height: 1.3; }
+.incluido small { color: var(--suave); font-size: 14px; line-height: 1.4; }
+.galeria { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; margin-top: 40px; }
+.galeria figure { margin: 0; }
+.galeria figure.grande { grid-column: span 2; grid-row: span 2; }
+.galeria figcaption { margin-top: 10px; font-weight: 700; color: var(--profundo); font-size: 15px; text-align: center; }
+.galeria .ventana { box-shadow: var(--sombra-chica), 0 0 0 1px rgba(8, 40, 32, .08); }
+@media (max-width: 1060px) { .incluido { grid-template-columns: repeat(2, 1fr); } .galeria { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) {
+  .galeria { grid-template-columns: 1fr; } .galeria figure.grande { grid-column: auto; grid-row: auto; }
+  .incluido { gap: 10px; } .incluido div { padding: 14px; } .incluido span { width: 36px; height: 36px; font-size: 19px; margin-bottom: 4px; }
+  .incluido b { font-size: 14.5px; } .incluido small { font-size: 12.5px; }
+}

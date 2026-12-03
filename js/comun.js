@@ -1,7 +1,7 @@
 /*
  * Ordo · menú, pie, botón de WhatsApp y planes. Se escriben UNA sola vez aquí y todas las páginas los comparten.
  * Cada página pone en <body data-raiz="..."> la ruta a la raíz ("" en la raíz, "../" en subcarpetas)
- * y data-pagina="inicio|farmacia|paleteria|barberia|nosotros|soporte|legal" para marcar su sección en el menú.
+ * y data-pagina="inicio|farmacia|nosotros|soporte|legal" para marcar su sección en el menú.
  *
  * DATOS DE CONTACTO Y PRECIOS: cámbialos aquí y se actualizan en todo el sitio.
  */
@@ -18,8 +18,8 @@ const ORDO = {
   // En pesos, IVA incluido. Todas las funciones en todos los planes. Si los cambias en el panel, cámbialos aquí también.
   preciosDeEjemplo: false,
   precios: { sucursales: { 1: 299, 2: 499, 3: 649 }, sucursalExtra: 150, cajaExtra: 79, cajasIncluidas: 2, mesesPagaAnual: 10 },
-  incluye: ["Caja en tableta Android o PC con Windows", "Inventario con lotes y caducidades", "Antibióticos con receta y controlados con PIN",
-    "Cortes de caja a ciegas y turnos", "Traspasos entre sucursales", "App del dueño con ventas y ganancia", "Funciona sin internet",
+  incluye: ["2 cajas por sucursal: tableta Android o PC con Windows", "Inventario con lotes y caducidades", "Antibióticos con receta y controlados con PIN",
+    "Cortes de caja a ciegas y turnos", "Traspasos entre sucursales", "App del dueño con ventas y ganancia", "Cobra sin internet",
     "Soporte por WhatsApp"],
 };
 
@@ -37,14 +37,7 @@ const ORDO = {
       <a class="logo" href="${raiz}index.html" aria-label="Ordo, inicio"><img src="${raiz}img/logo-horizontal-fondo-claro.svg" alt="Ordo"></a>
       <button class="abrir-menu" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú"><span></span><span></span><span></span></button>
       <ul class="menu" id="menu">
-        <li class="con-submenu">
-          <button class="desplegar" aria-expanded="false"${marca("farmacia", "paleteria", "barberia")}>Productos</button>
-          <ul class="submenu">
-            <li><a href="${raiz}productos/farmacia.html"><span class="icono">✚</span><span><b>Ordo Farmacia</b><small>Punto de venta para farmacias · Disponible</small></span></a></li>
-            <li><a href="${raiz}productos/paleteria.html"><span class="icono">❄</span><span><b>Ordo Paletería</b><small>Paleterías y neverías · Próximamente</small></span></a></li>
-            <li><a href="${raiz}productos/barberia.html"><span class="icono">✂</span><span><b>Ordo Barbería</b><small>Barberías y estéticas · Próximamente</small></span></a></li>
-          </ul>
-        </li>
+        <li><a href="${raiz}productos/farmacia.html"${marca("farmacia")}>Funciones</a></li>
         <li><a href="${raiz}productos/farmacia.html#planes">Precios</a></li>
         <li><a href="${raiz}soporte.html"${marca("soporte")}>Soporte</a></li>
         <li><a href="${raiz}nosotros.html"${marca("nosotros")}>Nosotros</a></li>
@@ -62,13 +55,11 @@ const ORDO = {
       <div class="columnas">
         <div>
           <img src="${raiz}img/logo-horizontal-fondo-oscuro.svg" alt="Ordo">
-          <p>Sistemas de punto de venta para negocios mexicanos que quieren crecer en orden.</p>
+          <p>Punto de venta para farmacias mexicanas.</p>
           <p>WhatsApp <a href="${wa("Hola, quiero información de Ordo.")}" target="_blank" rel="noopener">${ORDO.whatsappVisible}</a><br>${ORDO.horario}</p>
         </div>
-        <div><h4>PRODUCTOS</h4><ul>
-          <li><a href="${raiz}productos/farmacia.html">Ordo Farmacia</a></li>
-          <li><a href="${raiz}productos/paleteria.html">Ordo Paletería</a></li>
-          <li><a href="${raiz}productos/barberia.html">Ordo Barbería</a></li>
+        <div><h4>ORDO FARMACIA</h4><ul>
+          <li><a href="${raiz}productos/farmacia.html">Funciones</a></li>
           <li><a href="${raiz}productos/farmacia.html#planes">Precios</a></li>
         </ul></div>
         <div><h4>AYUDA</h4><ul>
@@ -97,16 +88,16 @@ const ORDO = {
 
   // Menú en celular y submenú de Productos
   const boton = document.querySelector(".abrir-menu"), menu = document.getElementById("menu");
-  const sub = document.querySelector(".con-submenu"), desplegar = sub.querySelector(".desplegar");
+  const sub = document.querySelector(".con-submenu"), desplegar = sub?.querySelector(".desplegar");
   const poner = (abierto) => {
     menu.classList.toggle("abierto", abierto);
     boton.classList.toggle("abierto", abierto);
     boton.setAttribute("aria-expanded", abierto);
     boton.setAttribute("aria-label", abierto ? "Cerrar menú" : "Abrir menú");
-    if (!abierto) { sub.classList.remove("abierto"); desplegar.setAttribute("aria-expanded", "false"); }
+    if (!abierto && sub) { sub.classList.remove("abierto"); desplegar.setAttribute("aria-expanded", "false"); }
   };
   boton.addEventListener("click", (e) => { e.stopPropagation(); poner(!menu.classList.contains("abierto")); });
-  desplegar.addEventListener("click", (e) => {
+  desplegar?.addEventListener("click", (e) => {
     e.stopPropagation();
     const abierto = !sub.classList.contains("abierto");
     sub.classList.toggle("abierto", abierto); desplegar.setAttribute("aria-expanded", abierto);
@@ -117,7 +108,7 @@ const ORDO = {
   matchMedia("(min-width: 901px)").addEventListener("change", (e) => { if (e.matches) poner(false); });
 
   // «Prueba gratis»: abre WhatsApp con el mensaje listo (el alta de la prueba la hacemos nosotros)
-  const producto = { farmacia: "Ordo Farmacia", paleteria: "Ordo Paletería", barberia: "Ordo Barbería" }[pagina] || "Ordo Farmacia";
+  const producto = "Ordo Farmacia";
   document.querySelectorAll("[data-prueba]").forEach((el) => {
     el.href = wa(`Hola, quiero la prueba gratis de ${ORDO.diasPrueba} días de ${el.dataset.prueba || producto}.`);
     el.target = "_blank"; el.rel = "noopener";
@@ -151,7 +142,7 @@ const ORDO = {
       caja.innerHTML = opciones.map((o) => {
         const mes = P.sucursales[o.n];
         const precio = anual ? `<b>${pesos(mes * P.mesesPagaAnual)}</b><span>al año</span>` : `<b>${pesos(mes)}</b><span>al mes</span>`;
-        const detalle = anual ? `Equivale a ${pesos(Math.round(mes * P.mesesPagaAnual / 12))} al mes` : `${o.n * P.cajasIncluidas} cajas y la app del dueño incluidas`;
+        const detalle = anual ? `Equivale a ${pesos(Math.round(mes * P.mesesPagaAnual / 12))} al mes` : `${o.n * P.cajasIncluidas} cajas (tableta o Windows) + la app del dueño`;
         return `
         <article class="plan${o.recomendado ? " recomendado" : ""}">
           ${o.recomendado ? '<span class="sello">El más elegido</span>' : ""}

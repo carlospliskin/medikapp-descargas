@@ -3,75 +3,83 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MedikApp Caja para Windows</title>
-<meta name="description" content="Descarga la caja de MedikApp para computadoras con Windows.">
+<title>Descargar · Ordo Farmacia para Windows</title>
+<meta name="description" content="Descarga la caja de Ordo Farmacia para computadoras con Windows.">
 <meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  /* Mismos colores que la caja (tema «Azul claro», Theme.kt) */
+  /* Mismo sistema de diseño que el sitio de Ordo (sitio-ordo/css/ordo.css). Va aquí dentro porque esta página también
+     se publica sola (Firebase), sin el resto del sitio. */
   :root {
-    --bg: #eef2f7; --surf: #fafbfd; --ink: #1a1a2e; --ink2: #55607a; --line: #e1e7ef; --bd: #c9d3e0;
-    --pri: #1b5e8b; --priI: #ffffff; --head: #0d3d7a; --headInk2: #b9cce6;
-    --warnT: #f8ecd4; --warnI: #7a4e0e; --okT: #e0f0e3; --okI: #1e6b34;
-    --win: #0063b1; --winI: #ffffff; --mark: #ffd54a;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg: #0f1724; --surf: #172233; --ink: #e8eef7; --ink2: #a7b4c8; --line: #26344b; --bd: #34445e;
-      --pri: #4f9bdb; --priI: #0a1624; --head: #0a2550; --headInk2: #a9bedc;
-      --warnT: #3a2f1c; --warnI: #e8bf77; --okT: #1d3a2a; --okI: #6cc28a; }
+    --esmeralda: #0E3B2E; --profundo: #082820; --verde: #1F6B52; --menta: #E6F1EB; --menta2: #D2E7DC;
+    --champan: #D8C08A; --marfil: #F6F2E9; --blanco: #FFFFFF; --texto: #15211C; --suave: #52605A; --linea: #E4E0D5;
+    --aviso: #FFF4DA; --avisoT: #6B5320; --sombra: 0 24px 60px -24px rgba(8, 40, 32, .35);
+    --win: #0063b1; --mark: #ffd54a;
   }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  header { background: var(--head); color: var(--priI); padding: 28px 16px; }
-  .wrap { max-width: 760px; margin: 0 auto; padding: 0 16px; }
-  header .wrap { padding: 0; }
-  h1 { margin: 0 0 4px; font-size: 1.7rem; }
-  header p { margin: 0; color: var(--headInk2); }
-  main { padding: 24px 0 48px; }
-  .card { background: var(--surf); border: 1px solid var(--line); border-radius: 16px; padding: 20px; margin: 0 0 16px; }
-  .download { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; }
-  .download > div { min-width: 0; flex: 1 1 240px; }
-  .btn { display: inline-block; background: var(--pri); color: var(--priI); text-decoration: none; font-weight: 700; border: 0;
-         padding: 14px 22px; border-radius: 999px; font-size: 1.05rem; font-family: inherit; cursor: pointer; text-align: center; }
-  .btn.second { background: transparent; color: var(--pri); border: 2px solid var(--pri); padding: 10px 18px; font-size: .95rem; }
+  body { margin: 0; background: var(--marfil); color: var(--texto); font: 16.5px/1.6 "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif; }
+  a { color: var(--verde); }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 0 20px; }
+  .barra-sup { background: var(--blanco); border-bottom: 1px solid var(--linea); }
+  .barra-sup .wrap { display: flex; align-items: center; justify-content: space-between; height: 66px; }
+  .marca { font-weight: 800; letter-spacing: .32em; color: var(--esmeralda); text-decoration: none; font-size: 18px; }
+  .marca span { color: var(--champan); }
+  .volver { font-weight: 700; font-size: 15px; text-decoration: none; }
+  header.portada { background: radial-gradient(900px 420px at 90% -20%, rgba(31, 107, 82, .6), transparent 60%), linear-gradient(160deg, var(--esmeralda), var(--profundo)); color: var(--blanco); padding: 52px 0 46px; }
+  .etiqueta { font-weight: 800; font-size: 13px; letter-spacing: .14em; color: var(--champan); text-transform: uppercase; margin: 0 0 10px; }
+  h1 { margin: 0 0 8px; font-size: clamp(28px, 4.6vw, 40px); line-height: 1.1; letter-spacing: -.02em; font-weight: 800; }
+  header.portada p { margin: 0; color: rgba(255, 255, 255, .82); max-width: 600px; }
+  main { padding: 28px 0 56px; }
+  .card { background: var(--blanco); border: 1px solid var(--linea); border-radius: 18px; padding: 24px; margin: 0 0 16px; }
+  .download { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; justify-content: space-between; box-shadow: var(--sombra); border: 0; margin-top: -48px; position: relative; }
+  .download > div { min-width: 0; flex: 1 1 260px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; background: var(--esmeralda); color: var(--blanco); text-decoration: none; font-weight: 700; border: 2px solid var(--esmeralda);
+         padding: 14px 26px; border-radius: 999px; font-size: 1.05rem; font-family: inherit; cursor: pointer; text-align: center; }
+  .btn:hover { background: var(--profundo); }
+  .btn.second { background: transparent; color: var(--esmeralda); border-color: var(--menta2); padding: 9px 18px; font-size: .95rem; }
   .btn[aria-disabled="true"] { opacity: .5; pointer-events: none; }
-  .btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
-  .meta { color: var(--ink2); font-size: .92rem; }
-  .hash { font-family: ui-monospace, Consolas, monospace; font-size: .8rem; word-break: break-all; color: var(--ink2); }
-  .note { background: var(--warnT); color: var(--warnI); border-radius: 12px; padding: 12px 14px; margin: 0 0 16px; }
-  .ok { background: var(--okT); color: var(--okI); border-radius: 12px; padding: 10px 14px; margin: 0 0 16px; }
-  h2 { font-size: 1.15rem; margin: 0 0 10px; }
-  h3 { font-size: 1rem; margin: 16px 0 6px; }
+  .btn:focus-visible { outline: 3px solid var(--champan); outline-offset: 3px; }
+  .meta { color: var(--suave); font-size: .93rem; }
+  .hash { font-family: ui-monospace, Consolas, monospace; font-size: .78rem; word-break: break-all; color: var(--suave); margin-top: 4px; }
+  .note { background: var(--aviso); color: var(--avisoT); border-radius: 14px; padding: 12px 16px; margin: 0 0 16px; }
+  .ok { background: var(--menta); color: var(--esmeralda); border-radius: 14px; padding: 12px 16px; margin: 0 0 16px; }
+  h2 { font-size: 1.2rem; margin: 0 0 12px; color: var(--profundo); letter-spacing: -.01em; }
+  h3 { font-size: 1rem; margin: 18px 0 6px; color: var(--profundo); }
   ol, ul { margin: 0; padding-left: 1.3em; }
-  li { margin: 6px 0; }
+  li { margin: 7px 0; }
   [hidden] { display: none !important; }
-  footer { color: var(--ink2); font-size: .85rem; text-align: center; padding: 0 16px 32px; }
-
+  footer { color: var(--suave); font-size: .85rem; text-align: center; padding: 0 16px 36px; }
   /* Dibujos del aviso de Windows: muestran dónde tocar, no son capturas */
   .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin-top: 12px; }
   figure { margin: 0; }
-  figcaption { font-size: .9rem; color: var(--ink2); margin-top: 6px; }
-  .win { background: var(--win); color: var(--winI); border-radius: 6px; padding: 14px; font: 13px/1.35 "Segoe UI", system-ui, sans-serif; min-height: 190px;
-         display: flex; flex-direction: column; }
+  figcaption { font-size: .9rem; color: var(--suave); margin-top: 6px; }
+  .win { background: var(--win); color: #fff; border-radius: 6px; padding: 14px; font: 13px/1.35 "Segoe UI", system-ui, sans-serif; min-height: 190px; display: flex; flex-direction: column; }
   .win b { display: block; font-size: 16px; font-weight: 600; margin-bottom: 6px; }
   .win .link { text-decoration: underline; }
   .win .data { margin-top: 8px; opacity: .95; }
   .win .row { margin-top: auto; display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; padding-top: 12px; }
-  .win .wbtn { border: 1px solid var(--winI); padding: 4px 12px; white-space: nowrap; }
+  .win .wbtn { border: 1px solid #fff; padding: 4px 12px; white-space: nowrap; }
   .win .here { outline: 3px solid var(--mark); outline-offset: 2px; border-radius: 2px; }
 </style>
 </head>
 <body>
-<header>
+<div class="barra-sup">
   <div class="wrap">
-    <h1>MedikApp Caja para Windows</h1>
-    <p>La caja de tu farmacia en una computadora: ventas, cobro, inventario y corte, con o sin internet.</p>
+    <a class="marca" href="../">ORD<span>O</span></a>
+    <a class="volver" href="../">← Ir al sitio de Ordo</a>
+  </div>
+</div>
+<header class="portada">
+  <div class="wrap">
+    <p class="etiqueta">Descargas</p>
+    <h1>Ordo Farmacia para Windows</h1>
+    <p>La caja de tu farmacia en una computadora: venta, cobro, inventario y corte. Cobra aunque se caiga el internet.</p>
   </div>
 </header>
 <main class="wrap">
-  <p class="note" id="otro-equipo" hidden><strong>Esta descarga es para computadoras con Windows.</strong>
-    Abre esta misma página en la computadora de la farmacia, o copia el enlace y mándatelo.
-    <br><button class="btn second" id="copiar" type="button" style="margin-top: 10px">Copiar el enlace</button>
-    <span id="copiado" role="status"></span></p>
+
 
   <section class="card download" aria-labelledby="descarga">
     <div>
@@ -81,6 +89,11 @@
     </div>
     <a class="btn" id="boton" href="#" aria-disabled="true">Descargar para Windows</a>
   </section>
+
+  <p class="note" id="otro-equipo" hidden><strong>Esta descarga es para computadoras con Windows.</strong>
+    Abre esta misma página en la computadora de la farmacia, o copia el enlace y mándatelo.
+    <br><button class="btn second" id="copiar" type="button" style="margin-top: 10px">Copiar el enlace</button>
+    <span id="copiado" role="status"></span></p>
 
   <p class="ok" id="firmada" hidden><strong>Instalador con firma digital.</strong> Windows muestra el nombre del editor
     al instalarlo. Las primeras semanas de una versión aún puede aparecer el aviso azul de abajo; es normal.</p>
@@ -93,7 +106,7 @@
       <li>Revisa la <strong>fecha, hora y zona horaria</strong> de la computadora.</li>
       <li>Abre el instalador descargado (queda en la carpeta <strong>Descargas</strong>). Se instala solo para tu
         usuario de Windows: <strong>no pide administrador</strong> y tarda cerca de un minuto.</li>
-      <li>El instalador se cierra solo al terminar. Abre <strong>MedikApp Caja</strong> desde el escritorio o el menú Inicio.</li>
+      <li>El instalador se cierra solo al terminar. Abre <strong>MedikApp Caja</strong> (así se llama todavía en Windows) desde el escritorio o el menú Inicio.</li>
       <li>En la app del dueño: <strong>Más › Cajas › Agregar caja</strong>, y escribe el código de 6 letras en la caja.</li>
       <li>Elige la sucursal y el número de caja. Cuando el dueño la apruebe, llegan los usuarios y el catálogo solos.</li>
     </ol>
@@ -151,7 +164,7 @@
     </ul>
   </section>
 </main>
-<footer>MedikApp · Caja para Windows</footer>
+<footer>Ordo Sistemas · <a href="../">Sitio de Ordo</a> · WhatsApp <a href="https://wa.me/525654538199">56 5453 8199</a></footer>
 <script>
   (function () {
     function el(id) { return document.getElementById(id); }
