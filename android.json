@@ -1,0 +1,13 @@
+{
+  "version": "1.1.5",
+  "minVersion": "",
+  "notes": "Libro de control de antibióticos, corte automático que recupera días sin corte y no corta con la hora adelantada, barra sin red más clara y textos legales al 8 de diciembre.",
+  "dueno": {
+    "url": "https://github.com/carlospliskin/medikapp-descargas/releases/download/v1.1.5/MedikApp.Dueno-1.1.5.apk",
+    "sha256": "c8717e9b3d6ffa2bfd9fad9b9f9465aad03098fd5ec01bb250775b0987032f15"
+  },
+  "caja": {
+    "url": "https://github.com/carlospliskin/medikapp-descargas/releases/download/v1.1.5/MedikApp.Caja-1.1.5.apk",
+    "sha256": "d164e633670abdbdc357c1378d9a00c83835e3a2066cdff59f7edd7c49325691"
+  }
+}
