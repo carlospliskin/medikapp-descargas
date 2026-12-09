@@ -1,13 +1,13 @@
 {
-  "version": "1.1.5",
+  "version": "1.1.6",
   "minVersion": "",
-  "notes": "Libro de control de antibióticos, corte automático que recupera días sin corte y no corta con la hora adelantada, barra sin red más clara y textos legales al 8 de diciembre.",
+  "notes": "Registro de antibióticos completo: las entradas de mercancía y las bajas de caducados también quedan en el libro y en el CSV.",
   "dueno": {
-    "url": "https://github.com/carlospliskin/medikapp-descargas/releases/download/v1.1.5/MedikApp.Dueno-1.1.5.apk",
-    "sha256": "c8717e9b3d6ffa2bfd9fad9b9f9465aad03098fd5ec01bb250775b0987032f15"
+    "url": "https://github.com/carlospliskin/medikapp-descargas/releases/download/v1.1.6/MedikApp.Dueno-1.1.6.apk",
+    "sha256": "c4fcb8ab1ccddf421d9e1a5c1d998c3380c58e85f9fd469595641cc0d86ea121"
   },
   "caja": {
-    "url": "https://github.com/carlospliskin/medikapp-descargas/releases/download/v1.1.5/MedikApp.Caja-1.1.5.apk",
-    "sha256": "d164e633670abdbdc357c1378d9a00c83835e3a2066cdff59f7edd7c49325691"
+    "url": "https://github.com/carlospliskin/medikapp-descargas/releases/download/v1.1.6/MedikApp.Caja-1.1.6.apk",
+    "sha256": "d24981bed4734ee1c2fa5f207ec4c797bca5d39fd76f1c8763eaf4f95e02b120"
   }
 }
