@@ -18,7 +18,7 @@ const ORDO = {
   // En pesos, IVA incluido. Todas las funciones en todos los planes. Si los cambias en el panel, cámbialos aquí también.
   preciosDeEjemplo: false,
   precios: { sucursales: { 1: 299, 2: 499, 3: 649 }, sucursalExtra: 150, cajaExtra: 79, cajasIncluidas: 2, mesesPagaAnual: 10 },
-  incluye: ["2 cajas por sucursal: tableta Android o PC con Windows", "Inventario con lotes y caducidades", "Antibióticos con receta y controlados con PIN",
+  incluye: ["2 cajas por sucursal: tableta Android o PC con Windows", "Inventario con lotes y caducidades", "Libro de antibióticos con la cédula del médico y controlados con PIN",
     "Cortes de caja a ciegas y turnos", "Traspasos entre sucursales", "App del dueño con ventas y ganancia", "Cobra sin internet",
     "Soporte por WhatsApp"],
 };
