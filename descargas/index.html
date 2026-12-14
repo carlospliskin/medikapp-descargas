@@ -88,6 +88,7 @@
       <div class="hash" id="hash"></div>
     </div>
     <a class="btn" id="boton" href="#" aria-disabled="true">Descargar para Windows</a>
+    <p class="meta" id="otra-arq" hidden style="margin-top: 10px"><a id="otra-arq-enlace" href="#"></a></p>
   </section>
 
   <p class="note" id="otro-equipo" hidden><strong>Esta descarga es para computadoras con Windows.</strong>
@@ -139,6 +140,11 @@
     <h2 id="requisitos">Requisitos</h2>
     <ul>
       <li>Windows 10 (22H2) o Windows 11, de 64 bits.</li>
+      <li>No instala en Windows «modo S» (solo deja apps de la Microsoft Store): primero hay que salir de ese modo, gratis,
+        en Configuración › Activación.</li>
+      <li>Computadoras con procesador ARM (Snapdragon): usa la descarga «para ARM» que aparece bajo el botón. Si en esa
+        computadora ya estaba instalada la versión normal, desinstálala primero (en Aplicaciones instaladas); los datos de
+        la farmacia no se borran.</li>
       <li>4 GB de memoria o más, 500 MB libres en disco y pantalla de 1366 × 768 o mayor.</li>
       <li>Internet para configurarla; después vende también sin internet (solo efectivo).</li>
       <li>Impresora de tickets USB o de red y lector de códigos USB (opcionales).</li>
@@ -203,8 +209,36 @@
         show("actualiza-sola", v.signed === true);
         show("actualiza-a-mano", v.signed !== true);
         if (v.signed === true) el("editor").textContent = "el nombre del editor";
+        offerArm(v);
       })
       .catch(unavailable);
+
+    // 14-dic-2026: Windows en procesador ARM (Snapdragon) tiene su propio instalador, en version-arm64.json. Si el navegador
+    // dice que la PC es ARM (Edge y Chrome lo dicen), el botón principal es el de ARM; el otro queda como enlace abajo.
+    function offerArm(x64) {
+      var arch = navigator.userAgentData && navigator.userAgentData.getHighEntropyValues
+        ? navigator.userAgentData.getHighEntropyValues(["architecture"]).then(function (h) { return h.architecture || ""; }, function () { return ""; })
+        : Promise.resolve("");
+      Promise.all([fetch("version-arm64.json", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }, function () { return null; }), arch])
+        .then(function (res) {
+          var a = res[0], isArm = isWindows && res[1] === "arm";
+          var url = a && typeof a.url === "string" ? new URL(a.url, location.href) : null;
+          if (!url || url.protocol !== "https:" || !/^\d+\.\d+\.\d+$/.test(a.version || "")) return;
+          var boton = el("boton"), enlace = el("otra-arq-enlace");
+          if (isArm) {
+            enlace.href = boton.href;
+            enlace.textContent = "¿Tu computadora es Intel o AMD? Descarga la versión normal";
+            boton.href = url.href;
+            boton.textContent = "Descargar para Windows ARM";
+            el("version").textContent = "Versión " + a.version + " para procesador ARM" + (a.notes ? " · " + a.notes : "");
+            if (/^[0-9a-f]{64}$/i.test(a.sha256 || "")) el("hash").textContent = "SHA-256: " + a.sha256;
+          } else {
+            enlace.href = url.href;
+            enlace.textContent = "¿Tu computadora tiene procesador ARM (Snapdragon)? Descarga la versión para ARM " + a.version;
+          }
+          show("otra-arq", true);
+        });
+    }
   })();
 </script>
 </body>
