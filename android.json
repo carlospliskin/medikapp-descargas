@@ -1,13 +1,13 @@
 {
-  "version": "1.1.7",
+  "version": "1.1.8",
   "minVersion": "",
-  "notes": "Unir una caja ya registrada sin «código no válido»; diagnóstico remoto de cajas en la app del dueño.",
+  "notes": "Sucursal sin empleados pide su administrador; la sincronización deja rastro y ya no se atora a ciegas.",
   "dueno": {
-    "url": "https://github.com/carlospliskin/medikapp-descargas/releases/download/v1.1.7/MedikApp.Dueno-1.1.7.apk",
-    "sha256": "e9f41ba16384baca7d3f004e154bf2ab289612e931827b0e654c973a53ae5da0"
+    "url": "https://github.com/carlospliskin/medikapp-descargas/releases/download/v1.1.8/MedikApp.Dueno-1.1.8.apk",
+    "sha256": "7d8c6a8fdd2cdd830ad89813018dc90fc5677bffe7d85eac6ebec11dd7e8b6b7"
   },
   "caja": {
-    "url": "https://github.com/carlospliskin/medikapp-descargas/releases/download/v1.1.7/MedikApp.Caja-1.1.7.apk",
-    "sha256": "eb9860921d02bdfacb7f5feb4b57680f90420988ca1b8a299520def230103fde"
+    "url": "https://github.com/carlospliskin/medikapp-descargas/releases/download/v1.1.8/MedikApp.Caja-1.1.8.apk",
+    "sha256": "f400494abec3ba31ff367cb441242249d807f27fddf14a9391fdf6fc86cc206f"
   }
 }
