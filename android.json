@@ -1,13 +1,13 @@
 {
-  "version": "1.1.6",
+  "version": "1.1.7",
   "minVersion": "",
-  "notes": "Registro de antibióticos completo: las entradas de mercancía y las bajas de caducados también quedan en el libro y en el CSV.",
+  "notes": "Unir una caja ya registrada sin «código no válido»; diagnóstico remoto de cajas en la app del dueño.",
   "dueno": {
-    "url": "https://github.com/carlospliskin/medikapp-descargas/releases/download/v1.1.6/MedikApp.Dueno-1.1.6.apk",
-    "sha256": "c4fcb8ab1ccddf421d9e1a5c1d998c3380c58e85f9fd469595641cc0d86ea121"
+    "url": "https://github.com/carlospliskin/medikapp-descargas/releases/download/v1.1.7/MedikApp.Dueno-1.1.7.apk",
+    "sha256": "e9f41ba16384baca7d3f004e154bf2ab289612e931827b0e654c973a53ae5da0"
   },
   "caja": {
-    "url": "https://github.com/carlospliskin/medikapp-descargas/releases/download/v1.1.6/MedikApp.Caja-1.1.6.apk",
-    "sha256": "d24981bed4734ee1c2fa5f207ec4c797bca5d39fd76f1c8763eaf4f95e02b120"
+    "url": "https://github.com/carlospliskin/medikapp-descargas/releases/download/v1.1.7/MedikApp.Caja-1.1.7.apk",
+    "sha256": "eb9860921d02bdfacb7f5feb4b57680f90420988ca1b8a299520def230103fde"
   }
 }
