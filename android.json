@@ -1,13 +1,13 @@
 {
-  "version": "1.1.13",
+  "version": "1.1.14",
   "minVersion": "",
-  "notes": "Una sucursal sin cajas ya no ocupa la licencia; en la app del dueño, rechazar una caja la borra y se aprueban una a la vez.",
+  "notes": "El dueño ya puede dar de alta empleados desde su app, y la versión se ve hasta abajo de «Más».",
   "dueno": {
-    "url": "https://github.com/carlospliskin/medikapp-descargas/releases/download/v1.1.13/MedikApp.Dueno-1.1.13.apk",
-    "sha256": "fe65801b86082bc5a4a20c402c94107a6a4865d840e540d7a51e29b72a311701"
+    "url": "https://github.com/carlospliskin/medikapp-descargas/releases/download/v1.1.14/MedikApp.Dueno-1.1.14.apk",
+    "sha256": "1b613c72ab0f2a410abedfd945142c59fafa61162befd00b1dbe71204350b686"
   },
   "caja": {
-    "url": "https://github.com/carlospliskin/medikapp-descargas/releases/download/v1.1.13/MedikApp.Caja-1.1.13.apk",
-    "sha256": "dbc48ed82919a291966a37e6e44b7b1417141c118def3faf62aa57a3319b52c8"
+    "url": "https://github.com/carlospliskin/medikapp-descargas/releases/download/v1.1.14/MedikApp.Caja-1.1.14.apk",
+    "sha256": "45d00b96d45489ab92847f528f93e98ee4c49e3b4ac0b3b6a911e3f245ce83e7"
   }
 }
