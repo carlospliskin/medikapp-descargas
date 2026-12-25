@@ -17,7 +17,7 @@
     <div class="contenedor">
       <p class="etiqueta">Legal</p>
       <h1>Aviso de privacidad</h1>
-      <p>Última actualización: 14 de diciembre de 2026.</p>
+      <p>Última actualización: 21 de diciembre de 2026.</p>
     </div>
   </section>
   <section>
@@ -56,7 +56,7 @@
       <ul>
         <li><b>Del equipo:</b> un identificador de instalación, el modelo, el sistema operativo y la versión de la app, para vincular cada caja a su negocio y mantenerla segura.</li>
         <li><b>Informes de fallos (Firebase Crashlytics, apps de Android):</b> si la app se cierra por un error, se envía un informe técnico con el estado de la app y del equipo en ese momento.</li>
-        <li><b>Estadísticas de uso (Google Analytics para Firebase, apps de Android):</b> información sobre cómo se usa la app, por ejemplo qué pantallas se abren, ligada a un identificador de la instalación. <b>No usamos el identificador de publicidad</b> del teléfono ni mostramos anuncios.</li>
+        <li><b>Estadísticas de uso (Google Analytics para Firebase, apps de Android):</b> información sobre cómo se usa la app, por ejemplo qué pantallas se abren, ligada a un identificador de la instalación, y la ubicación aproximada (país o ciudad) que Google deduce de la dirección IP. <b>No usamos el identificador de publicidad</b> del teléfono ni mostramos anuncios.</li>
         <li><b>Reportes de errores de la caja:</b> registran las pantallas y los pasos previos a un error. <b>No incluyen</b> nombres, montos ni mensajes.</li>
         <li><b>Sitio web:</b> no usamos cookies propias ni de publicidad. Para mostrar las letras del sitio, tu navegador las pide a Google Fonts, que recibe tu dirección IP.</li>
       </ul>
@@ -84,7 +84,7 @@
       <h2>7. Con quién compartimos los datos</h2>
       <p>Para prestar el Servicio nos apoyamos en proveedores que tratan los datos <b>solo por nuestra cuenta y bajo nuestras instrucciones</b>:</p>
       <ul>
-        <li><b>Google LLC</b>, con Firebase (Firestore, Authentication, Analytics y Crashlytics) y Gmail, para el correo de soporte. Sus servidores pueden estar fuera de México, por ejemplo en los Estados Unidos.</li>
+        <li><b>Google LLC</b>, con Firebase (Firestore, Authentication, Cloud Messaging, Analytics y Crashlytics) y Gmail, para el correo de soporte. Sus servidores pueden estar fuera de México, por ejemplo en los Estados Unidos.</li>
         <li><b>GitHub, Inc.</b>, para alojar este sitio y los instaladores.</li>
         <li><b>Meta Platforms (WhatsApp)</b>, solo si nos escribes por ese medio para soporte o ventas.</li>
         <li><b>Nuestro proveedor de cobro y facturación</b>, para procesar los pagos y emitir los CFDI.</li>
@@ -128,9 +128,11 @@
       <p>En Ordo Barbería, además del dueño y sus barberos, los <b>clientes de la barbería</b> crean su propia cuenta para reservar. De esas cuentas <b>somos responsables</b>. Lo de las secciones anteriores aplica también aquí, con estas precisiones:</p>
       <p><b>Datos de los clientes:</b></p>
       <ul>
-        <li><b>Cuenta:</b> correo y contraseña (la contraseña la administra Firebase Authentication y nunca la vemos). Para reservar, el correo debe estar verificado.</li>
+        <li><b>Cuenta:</b> correo y contraseña (la contraseña la administra Firebase Authentication y nunca la vemos), o su cuenta de Google con «Continuar con Google», de la que solo recibimos su nombre y correo. Para reservar, el correo debe estar verificado.</li>
         <li><b>Contacto:</b> nombre y teléfono, para que la barbería sepa quién reservó y pueda avisarle de su cita.</li>
         <li><b>Citas:</b> fecha, hora, servicio, estilo, extras, barbero, precio y estado (reservada, atendida, cancelada o no llegó).</li>
+        <li><b>Nota para el barbero (opcional):</b> un texto corto que el cliente escribe al reservar; la ven el dueño y los barberos de esa barbería.</li>
+        <li><b>Calificaciones (opcional):</b> las estrellas que el cliente da después de su corte; la barbería las ve junto a la cita y en su resumen por barbero.</li>
         <li><b>Ficha en cada barbería:</b> visitas atendidas, faltas sin avisar, premios canjeados y, si aplica, la fecha hasta la que no puede reservar.</li>
         <li>Si la barbería agenda a alguien que no tiene la app, guarda su nombre y teléfono en esa cita, por cuenta de la barbería.</li>
       </ul>
@@ -139,11 +141,12 @@
         <li><b>Dueño, «Usar mi ubicación»:</b> el teléfono lee su ubicación precisa una vez para llenar la dirección de la barbería. Se guardan la dirección y sus coordenadas, y las ven sus clientes para el botón «Cómo llegar».</li>
         <li><b>Cliente, «Voy en camino»:</b> el teléfono calcula su ubicación aproximada para estimar cuánto le falta. A la barbería solo se envían la distancia y los minutos, <b>nunca sus coordenadas</b>.</li>
       </ul>
-      <p><b>Notificaciones:</b> recordatorios de cita y avisos de citas nuevas, generados en el propio teléfono.</p>
+      <p><b>Notificaciones:</b> recordatorios de cita y avisos de citas nuevas, generados en el propio teléfono. Además, los avisos y novedades de The Room llegan por <b>Firebase Cloud Messaging</b>: la app se suscribe a un tema general (uno para clientes y otro para dueños) con un identificador del teléfono para recibir notificaciones, sin que enviemos tu nombre, correo ni teléfono. Puedes apagarlas en los ajustes de notificaciones del teléfono.</p>
       <p><b>Quién ve los datos:</b> el cliente ve sus citas y su avance de premios. El dueño y los barberos de la barbería donde reserva ven su nombre, teléfono, citas y su ficha de esa barbería; no ven sus citas en otras barberías.</p>
+      <p><b>Reportes:</b> si alguien reporta un problema o una nota desde la app (<b>Ajustes › Reportar un problema</b> o <b>Reportar nota</b>), se abre WhatsApp con un mensaje para nuestro soporte que la persona revisa antes de enviar; el reporte de una nota incluye el texto de la nota y el identificador de la cita. Usamos esos reportes solo para revisar el caso y aplicar los términos.</p>
       <p><b>Pagos:</b> la app no cobra ni guarda datos de pago; el cliente paga en la barbería.</p>
       <p><b>Edad:</b> desde 13 años; de 13 a 17, con permiso de su padre, madre o tutor (ver la sección 11).</p>
-      <p><b>Eliminar la cuenta:</b> desde la app, en <b>Ajustes › Eliminar mi cuenta</b>, y se borra en ese momento. Los detalles están en <a href="eliminar-cuenta.html#barberia">Eliminar mi cuenta</a>.</p>
+      <p><b>Eliminar la cuenta:</b> desde la app, en <b>Ajustes › Eliminar mi cuenta</b>, y se borra en ese momento. Solo queda una marca con el identificador interno de la cuenta y la fecha del borrado, sin nombre, correo ni teléfono, para que no se vuelva a crear con datos viejos. Los detalles están en <a href="eliminar-cuenta.html#barberia">Eliminar mi cuenta</a>.</p>
 
     </div>
   </section>
